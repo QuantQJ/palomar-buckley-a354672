@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Buckley's conjecture for OEIS A354672 (non-minimal Pell solutions are Chebyshev values)"
+  description: >-
+    Let D > 0 be a squarefree integer and (x, y) an integer solution of the Pell
+    equation x^2 - D*y^2 = 1. The formalization proves that a solution (x', y')
+    of the same equation with 1 < x' < x exists if and only if x = T_m(k) for
+    integers m >= 2 and k >= 2, where T_m is the Chebyshev polynomial of the
+    first kind. This is the characterization of OEIS A354672 conjectured by
+    Jennifer Buckley.
+  authors:
+    - "James Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11B83"]
+
+sources:
+  - title: "OEIS A354672, comment of Dec 03 2026: proof of the conjecture of Jennifer Buckley"
+    authors:
+      - "James Kerr"
+    id: "https://oeis.org/A354672"
+    type: "OEIS comment"
+    location: "https://oeis.org/A354672"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+  - title: "OEIS A354672: numbers x that are not the smallest possible value in the Pellian equation x^2 - D*y^2 = 1 (sequence and conjecture)"
+    authors:
+      - "Herbert Kociemba"
+    contributors:
+      - name: "Jennifer Buckley"
+        role: "problem-proposer"
+    id: "https://oeis.org/A354672"
+    type: "OEIS entry"
+    location: "https://oeis.org/A354672"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs"
+    relationship: "adapts"
+    note: "Buckley/Proof.lean is lean/A354672.lean from that repository, converted to the module system. Coq and Isabelle versions of the same proof are in that repository."
+
+status:
+  scope: >-
+    Both directions are proved for every squarefree D > 0 and every integer
+    solution (x, y) of x*x = D*y*y + 1. The OEIS sequence itself (the set of
+    x >= 2 for which the hypothesis holds with D the squarefree part of
+    x^2 - 1) is not defined as a Lean object; the theorem is the statement
+    about a given squarefree D.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The mathematical proof was posted
+    by the author as an OEIS comment; the Lean proof was written by AI coding
+    agents and compiled locally.
+
+fidelity:
+  divergences: >-
+    The OEIS comment states the result for x >= 2 with D the squarefree part of
+    x^2 - 1. The Lean statement takes D squarefree and positive with
+    x*x = D*y*y + 1 as hypotheses.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The informal proof was reviewed and approved by OEIS editors as a comment on
+    A354672. The Lean statement has not been reviewed by a third party.
+
+alignment:
+  namespace: "OeisA354672"
+  statements:
+    - source: "OEIS A354672, comment of Dec 03 2026"
+      lean: "OeisA354672.buckley"
+      module: "Solution"
+      status: "proved"
+      note: "Statement uses Mathlib's Polynomial.Chebyshev.T; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Jennifer Buckley for the conjecture and Herbert Kociemba for the sequence."
