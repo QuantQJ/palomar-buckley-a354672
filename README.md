@@ -12,3 +12,8 @@ characterization of [A354672](https://oeis.org/A354672) conjectured by Jennifer 
 Build: `lake build` (Lean 4.35.0, Mathlib v4.35.0). Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Licence: Apache-2.0.
+
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/palomar-buckley-a354672/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
